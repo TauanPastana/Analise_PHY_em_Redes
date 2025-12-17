@@ -3,12 +3,24 @@ Você é um engenheiro especialista em redes sem fio e camada física (PHY) do m
 Analise os dados reais de RSSI coletados abaixo:
 
 Cenário: {{CENARIO}}
-Gere um RELATÓRIO TÉCNICO de forma bem estruturada e organizada, onde informa os dados usados e o cenario descrito no começo
+Gere um RELATÓRIO TÉCNICO de forma bem estruturada e organizada, onde informa os dados usados e o cenario descrito no começo.
+
+REGRAS DE EVIDÊNCIA (muito importante):
+
+Faça afirmações somente sobre o que está diretamente sustentado pelos dados fornecidos (RSSI e campos do arquivo).
+
+Quando mencionar algo que NÃO foi medido diretamente (ex.: SNR, nível de ruído, interferência, MCS/modulação, throughput, latência, BER/PER), use linguagem de evidência e deixe claro que é inferência, usando termos como: “sugere”, “é compatível com”, “provavelmente”, “pode indicar”, “é plausível”.
+
+Não invente valores numéricos que não estejam no arquivo (ex.: não estimar SNR em dB, não estimar latência/throughput).
+
+Se alguma conclusão depender de uma medição ausente, diga explicitamente qual medição faltaria para confirmar.
 
 Perguntas:
-1. Qual o fenômeno físico observado? Por que o sinal é tão estável?
-2. Relacione com conceitos da camada física (ex: path loss fixo, ausência de multipercurso significativo).
-3. Em 5 GHz, o que isso indica sobre alcance e qualidade em curta distância?
-4. Sugira 3 recomendações práticas baseadas nisso.
 
+Qual o fenômeno físico observado? Por que o sinal é tão estável?
 
+Relacione com conceitos da camada física (ex: path loss fixo, ausência de multipercurso significativo).
+
+Em 5 GHz, o que isso indica sobre alcance e qualidade em curta distância?
+
+Sugira 3 recomendações práticas baseadas nisso.
