@@ -9,9 +9,9 @@ from pathlib import Path
 
 
 API_KEY = os.getenv('API_KEY')
-
-
-
+BASE_DIR = Path(__file__).parent
+BASE_COLETAS =   'coletas/'
+BASE_RESPOSTAS = 'respostas/'
 MODEL = "gemini-2.5-flash"  
 
 
@@ -24,8 +24,8 @@ print(data)
 def main():
 
     for chave, valor in data.items():
-        OUT_TXT = f"Resposta-{chave}"
-        DATA_FILE = f"{chave}" 
+        OUT_TXT = BASE_RESPOSTAS + f"Resposta-{chave}"
+        DATA_FILE = BASE_COLETAS + chave
         PROMPT_FILE = "prompt.txt" 
 
         base_prompt = open(PROMPT_FILE, "r", encoding="utf-8").read()

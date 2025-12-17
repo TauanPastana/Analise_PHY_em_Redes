@@ -1,0 +1,79 @@
+## RELATÓRIO TÉCNICO DE ANÁLISE DE DESEMPENHO DE REDE SEM FIO (CAMADA FÍSICA) BASEADO EM DADOS RSSI
+
+**Data:** 26 de Outubro de 2023
+**Analista:** Engenheiro Especialista em Redes Sem Fio e Camada Física (PHY)
+
+---
+
+### 1. INTRODUÇÃO
+
+Este relatório técnico apresenta uma análise detalhada dos dados de *Received Signal Strength Indicator* (RSSI) coletados em um ambiente residencial, com foco nos fenômenos de propagação na Camada Física (PHY) do modelo OSI. O objetivo é interpretar a estabilidade do sinal, relacioná-la a conceitos fundamentais da Camada Física e fornecer recomendações práticas.
+
+### 2. CENÁRIO DA COLETA DE DADOS
+
+*   **Localização do Receptor:** Estacionário, em um ponto fixo.
+*   **Distância ao Roteador:** Longe do roteador.
+*   **Obstruções:** Um cômodo entre o receptor e o roteador, incluindo paredes e objetos no caminho de propagação do sinal.
+*   **Banda de Frequência:** 2,4 GHz.
+*   **Serviço Wi-Fi:** "ANA VARIEDADE".
+
+### 3. DADOS RSSI COLETADOS
+
+A tabela abaixo apresenta os dados de RSSI (em dBm) e a porcentagem do sinal ao longo do tempo:
+
+| timestamp | ssid | signal_percent | rssi_dbm |
+| :-------- | :----------- | :------------- | :------- |
+| 19:41:10  | ANA VARIEDADE | 83             | -58      |
+| 19:41:15  | ANA VARIEDADE | 80             | -60      |
+| 19:41:21  | ANA VARIEDADE | 81             | -59      |
+| 19:41:26  | ANA VARIEDADE | 81             | -59      |
+| 19:41:31  | ANA VARIEDADE | 81             | -59      |
+| 19:41:36  | ANA VARIEDADE | 65             | -67      |
+| 19:41:41  | ANA VARIEDADE | 83             | -58      |
+| 19:41:46  | ANA VARIEDADE | 83             | -58      |
+| 19:41:51  | ANA VARIEDADE | 83             | -58      |
+| 19:41:57  | ANA VARIEDADE | 81             | -59      |
+| 19:42:02  | ANA VARIEDADE | 83             | -58      |
+| 19:42:07  | ANA VARIEDADE | 81             | -59      |
+
+**Resumo dos Dados:**
+*   **RSSI Máximo:** -58 dBm
+*   **RSSI Mínimo:** -67 dBm
+*   **RSSI Mais Frequente:** -58 dBm e -59 dBm
+
+### 4. ANÁLISE E DISCUSSÃO
+
+#### 4.1. Fenômeno Físico Observado e Estabilidade do Sinal
+
+Os valores de RSSI apresentaram uma notável consistência na maior parte do período de amostragem, flutuando principalmente entre -58 dBm e -59 dBm, com um ponto mais baixo em -67 dBm.
+
+Essa estabilidade é um indicativo forte de que o caminho de propagação principal entre o roteador e o receptor permaneceu amplamente inalterado durante as medições. Como o receptor estava parado, as condições físicas para a propagação do sinal foram constantes, o que *sugere* a ausência de mudanças significativas no ambiente que pudessem alterar drasticamente as características de propagação das ondas de rádio.
+
+#### 4.2. Relação com Conceitos da Camada Física (PHY)
+
+*   **Path Loss (Perda de Percurso) Fixo:** Os valores de RSSI observados, variando de -58 dBm a -67 dBm, são consistentes com o esperado para um sinal de 2.4GHz que atravessa um cômodo, paredes e outros objetos. Este fenômeno é explicado pelo *path loss*, que inclui tanto a atenuação por distância quanto a atenuação adicional causada por absorção, reflexão e difração dos obstáculos. A estabilidade dos valores *sugere* que o *path loss* para o caminho dominante foi relativamente fixo durante o período de medição. A banda de 2.4GHz é *compatível com* a capacidade de penetração através de obstáculos, o que ajuda a manter um sinal mais estável em ambientes obstruídos em comparação com frequências mais altas.
+
+*   **Ausência de Multipercurso (Multipath) Significativo e Variável:** A ausência de flutuações rápidas e profundas no RSSI *sugere* que o efeito de *fading* por multipercurso significativo e de variação rápida *não foi o fator dominante* na degradação do sinal neste período. Isso não significa que o multipercurso esteja ausente (é quase universal em ambientes internos), mas sim que as contribuições dos múltiplos caminhos de sinal foram relativamente estáveis, ou que o(s) caminho(s) dominante(s) não sofreu(ram) interferência destrutiva variável ao longo do tempo de medição. O único pico de -67 dBm *poderia indicar* uma pequena mudança momentânea no ambiente, uma interação de multipercurso pontual, ou uma instabilidade momentânea do transmissor/receptor, mas não representa o padrão geral observado.
+
+#### 4.3. Implicações para a Banda de 5 GHz
+
+Com base na natureza da propagação de ondas de rádio, se essas medições fossem realizadas na banda de 5 GHz, *é altamente provável* que o RSSI observado seria significativamente menor na mesma localização e sob as mesmas condições de obstrução. A banda de 5 GHz sofre maior atenuação através de paredes e objetos devido ao seu comprimento de onda menor. Isso *indicaria* um alcance efetivo muito menor para a banda de 5 GHz neste cenário, com a *possibilidade* de que o sinal fosse fraco demais para uma conectividade confiável ou mesmo indetectável.
+
+Embora a banda de 5 GHz *geralmente ofereça* maior capacidade e menor interferência em curtas distâncias e linha de visada, a presença de obstáculos no cenário analisado *sugere* que sua qualidade e estabilidade seriam severamente comprometidas nesta situação específica.
+
+**Medição Ausente:** Para confirmar essas inferências sobre 5 GHz, seria fundamental realizar medições diretas de RSSI nessa banda no mesmo local e sob as mesmas condições.
+
+### 5. RECOMENDAÇÕES PRÁTICAS
+
+1.  **Otimização de Cobertura e Desempenho em Ambientes Obstruídos:**
+    Apesar da estabilidade observada, o RSSI médio (~-59 dBm) está na faixa que *pode impactar* negativamente o desempenho (ex: modulação e esquema de codificação - MCS, *throughput* e latência) para aplicações que demandam alta performance. Para garantir um desempenho ideal, um RSSI superior a -65 dBm é geralmente desejável. Para atingir este objetivo em áreas com obstáculos, **recomenda-se a implantação de Pontos de Acesso (APs) adicionais ou um sistema Wi-Fi Mesh**. Isso criaria zonas de cobertura com RSSI mais robusto, *provavelmente resultando* em melhor SNR e, consequentemente, maior eficiência da Camada Física.
+
+2.  **Gestão Inteligente de Banda para Dispositivos:**
+    A resiliência da banda de 2.4 GHz para penetração de obstáculos é evidente nos dados analisados. No entanto, a banda de 5 GHz, embora mais suscetível a obstáculos, *geralmente oferece* maior largura de banda e menor interferência. **Sugere-se configurar a rede para que dispositivos próximos ao roteador ou em linha de visada priorizem a conexão em 5 GHz**, aproveitando seus benefícios. Dispositivos em locais obstruídos, como o cenário analisado, devem ser configurados ou direcionados para permanecer na banda de 2.4 GHz para assegurar alcance e estabilidade. A implementação de *Band Steering* configurado para direcionar os clientes com base na qualidade do sinal e localização *poderia ser* uma solução eficaz.
+
+3.  **Análise Aprofundada da Qualidade do Sinal (Além do RSSI):**
+    Embora o RSSI seja estável, ele mede apenas a potência do sinal recebido e não reflete diretamente a presença de ruído ou interferência. Estes fatores *podem impactar* significativamente a relação Sinal-Ruído (SNR) e, consequentemente, o desempenho real da Camada Física (ex: MCS, *throughput* e *Bit Error Rate* - BER ou *Packet Error Rate* - PER). **Para uma avaliação mais completa, é crucial realizar uma análise de espectro na banda de 2.4 GHz.** Esta análise *poderia revelar* a presença de outras fontes de interferência (ex: Bluetooth, fornos de micro-ondas, outras redes Wi-Fi próximas) que *poderiam estar degradando* a qualidade do sinal mesmo com um RSSI estável. Com essas informações, *seria possível* otimizar a seleção de canais para mitigar tais problemas e *provavelmente melhorar* o desempenho geral da rede.
+
+### 6. CONCLUSÃO
+
+A análise dos dados de RSSI revela um cenário de propagação de sinal relativamente estável na banda de 2.4 GHz, mesmo com obstáculos significativos. Isso *sugere* um *path loss* fixo e a ausência de *fading* por multipercurso variável como fatores dominantes. Contudo, os valores de RSSI moderados *indicam* a necessidade de otimização da cobertura para garantir um desempenho robusto. As implicações para a banda de 5 GHz apontam para uma cobertura e qualidade de sinal significativamente inferiores sob as mesmas condições de obstrução. As recomendações apresentadas visam otimizar a infraestrutura de rede, gerenciar o uso de bandas e aprofundar a análise da qualidade do sinal para garantir uma experiência de usuário superior e eficiente.

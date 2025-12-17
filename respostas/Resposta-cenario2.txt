@@ -1,0 +1,99 @@
+## RELATÓRIO TÉCNICO DE ANÁLISE DE SINAL WI-FI (CAMADA FÍSICA)
+
+**Elaborado por:** [Seu Nome/Título - Engenheiro Especialista em Redes Sem Fio e PHY]
+**Data:** 26 de Outubro de 2023
+**Assunto:** Análise de dados de RSSI em cenário de afastamento e obstáculos na banda de 5 GHz.
+
+---
+
+### 1. INTRODUÇÃO
+
+Este relatório apresenta a análise de dados reais de Received Signal Strength Indicator (RSSI) coletados em um ambiente residencial na banda de 5 GHz. O objetivo é compreender o comportamento do sinal Wi-Fi sob condições de afastamento e presença de obstáculos, aplicando conceitos da camada física (PHY) do modelo OSI.
+
+**Cenário Descrito:**
+O receptor se afasta do roteador, passando por uma porta de madeira, saindo pelo corredor e ficando no último cômodo, com o roteador distante, ficando com um cômodo entre o receptor e o roteador.
+
+**Dados Coletados:**
+
+| timestamp | ssid | signal_percent | rssi_dbm |
+| :-------- | :------------------ | :------------- | :------- |
+| 19:38:38 | ANA VARIEDADE-5G | 86 | -57 |
+| 19:38:44 | ANA VARIEDADE-5G | 85 | -57 |
+| 19:38:49 | ANA VARIEDADE-5G | 85 | -57 |
+| 19:38:54 | ANA VARIEDADE-5G | 85 | -57 |
+| 19:38:59 | ANA VARIEDADE-5G | 86 | -57 |
+| 19:39:04 | ANA VARIEDADE-5G | 70 | -65 |
+| 19:39:09 | ANA VARIEDADE-5G | 62 | -69 |
+| 19:39:14 | ANA VARIEDADE-5G | 50 | -75 |
+| 19:39:20 | ANA VARIEDADE-5G | 50 | -75 |
+| 19:39:25 | ANA VARIEDADE-5G | 60 | -70 |
+| 19:39:30 | ANA VARIEDADE-5G | 60 | -70 |
+| 19:39:35 | ANA VARIEDADE-5G | 57 | -71 |
+
+---
+
+### 2. ANÁLISE DOS DADOS E OBSERVAÇÕES INICIAIS
+
+A análise dos dados revela uma clara degradação do sinal à medida que o receptor se afasta do roteador e encontra obstáculos. O SSID "ANA VARIEDADE-5G" confirma que as medições foram realizadas na banda de frequência de 5 GHz.
+
+Podemos segmentar a trajetória em distintas fases:
+
+*   **Fase 1 (19:38:38 a 19:38:59 - Próximo ao Roteador):** O RSSI se mantém excepcionalmente estável em **-57 dBm**, com uma percentagem de sinal entre 85% e 86%. Esta fase representa a condição inicial, provavelmente com boa linha de visão ou muito pouca obstrução.
+
+*   **Fase 2 (19:39:04 - Passagem pela Porta):** Há uma queda abrupta e significativa no RSSI, de **-57 dBm para -65 dBm** (uma atenuação de 8 dBm). Esta mudança coincide com a descrição da passagem pela porta de madeira. A percentagem de sinal cai para 70%.
+
+*   **Fase 3 (19:39:09 - Corredor):** O sinal continua a se degradar, atingindo **-69 dBm** (mais 4 dBm de atenuação em relação à fase anterior). A percentagem de sinal diminui para 62%. Isso é consistente com o movimento pelo corredor, aumentando a distância e potencialmente atravessando mais um obstáculo (parede) ou simplesmente acumulando mais perda por percurso.
+
+*   **Fase 4 (19:39:14 a 19:39:20 - Último Cômodo, Ponto Mais Distante/Obstruído):** O RSSI atinge seu ponto mais baixo e estável em **-75 dBm**, com a percentagem de sinal em 50%. Isso representa o ponto mais distante ou com maior obstrução, possivelmente o "último cômodo com um cômodo entre o receptor e o roteador". O sinal permanece em -75 dBm por duas medições, indicando estabilidade momentânea nesta posição.
+
+*   **Fase 5 (19:39:25 a 19:39:35 - Pequenas Variações no Último Cômodo):** Observa-se um leve aumento para **-70 dBm**, seguido por uma pequena queda para **-71 dBm**. Esta variação de 1-2 dBm pode indicar uma pequena mudança de posição do receptor dentro do último cômodo, ou uma leve flutuação natural do sinal em um ambiente mais desafiador. Não representa uma melhoria significativa ou retorno para uma área de melhor cobertura.
+
+A perda total de sinal (atenuação) entre o ponto inicial mais forte (-57 dBm) e o ponto mais fraco (-75 dBm) é de **18 dBm**.
+
+---
+
+### 3. RESPOSTAS ÀS PERGUNTAS ESPECÍFICAS
+
+#### 3.1. Qual o fenômeno físico observado? Por que o sinal é tão estável?
+
+O fenômeno físico principal observado é a **atenuação do sinal (path loss)** devido ao aumento da distância e, principalmente, à **penetração através de obstáculos**. As quedas abruptas de RSSI (-8 dBm na passagem pela porta, e as subsequentes quedas) são evidências diretas dessa atenuação.
+
+A notável estabilidade do sinal (variações de 0-1 dBm) dentro de cada "estágio" ou ponto fixo da medição sugere:
+
+*   **Ambiente de Propagação Relativamente Estático:** Durante os períodos de medição em cada local, o ambiente de rádio permaneceu estável, sem grandes movimentos ou mudanças que pudessem causar flutuações rápidas no sinal.
+*   **Ausência de Fading por Multipercurso Significativo:** A estabilidade do RSSI em pontos fixos sugere que, naquele momento e local, não houve uma interferência destrutiva e construtiva rápida e variada causada por múltiplos percursos. Embora a banda de 5 GHz seja mais suscetível a reflexões e dispersão, a ausência de flutuações rápidas e profundas no RSSI em curtos intervalos de tempo em uma mesma posição pode indicar que os caminhos de propagação dominantes eram relativamente estáveis, ou que o receptor estava em um local onde as reflexões não geravam um padrão de fading rápido e dinâmico. É plausível que os maiores atenuadores tenham sido obstáculos fixos (porta, paredes) e não o efeito de múltiplos caminhos de propagação flutuantes.
+*   **Movimento Discreto do Receptor:** O receptor provavelmente se moveu em "saltos", ficando parado por alguns segundos em cada nova posição para a medição, o que contribuiu para a estabilidade do RSSI em cada entrada de dados.
+
+#### 3.2. Relacione com conceitos da camada física (ex: path loss fixo, ausência de multipercurso significativo).
+
+*   **Path Loss (Perda de Percurso Fixa):** Os dados demonstram claramente a perda de percurso. A atenuação de 8 dBm ao passar pela porta de madeira é um exemplo de perda de penetração (penetration loss) causada por um obstáculo físico. As quedas adicionais de 4 dBm e 6 dBm ao se afastar e entrar no último cômodo são uma combinação de perda por distância (free space path loss) e atenuação por paredes adicionais ou mobiliário. A banda de 5 GHz, utilizada neste cenário, é intrinsecamente mais suscetível a esta perda de penetração por obstáculos em comparação com a banda de 2.4 GHz, devido ao seu comprimento de onda menor.
+
+*   **Ausência de Multipercurso Significativo (Fading Rápido):** A estabilidade notável do RSSI dentro de cada segmento de medição (e.g., -57 dBm por ~20 segundos, -75 dBm por ~6 segundos) é o principal indicador de que não houve um *fading rápido e significativo* causado por efeitos de multipercurso dinâmico (interferência construtiva/destrutiva rápida). Se houvesse multipercurso significativo e dinâmico, esperaríamos ver flutuações mais expressivas e erráticas no RSSI, mesmo em um ponto fixo, à medida que o ambiente se altera minimamente ou que pequenas variações no receptor ou no ambiente alteram as fases dos múltiplos caminhos. A estabilidade observada sugere que o ambiente era estático o suficiente para que os múltiplos caminhos, se existissem, não resultassem em flutuações rápidas perceptíveis nos intervalos de amostragem. É plausível que as principais perdas tenham sido por absorção e reflexão dos obstáculos e não por anulação de fases.
+
+#### 3.3. Em 5 GHz, o que isso indica sobre alcance e qualidade em curta distância?
+
+*   **Qualidade em Curta Distância (e/ou Linha de Visão):** Em curta distância e com poucos ou nenhum obstáculo (Fase 1: -57 dBm), a banda de 5 GHz demonstra uma **excelente qualidade de sinal**. Um RSSI de -57 dBm é considerado um sinal muito forte, o que sugere que o dispositivo cliente poderia operar com as taxas de modulação e codificação (MCS) mais altas, resultando em um **throughput (vazão) e baixa latência potencialmente ótimos**.
+    *   *Para confirmar throughput, latência e MCS, seriam necessárias medições de performance de rede (e.g., speed tests, pings) e informações sobre o MCS atual do link.*
+
+*   **Alcance e Impacto de Obstáculos:** No entanto, os dados indicam claramente que o **alcance efetivo da banda de 5 GHz é severamente limitado por obstáculos**, mesmo uma porta de madeira e paredes comuns. A queda de 18 dBm em um cenário relativamente curto (passando por uma porta e entrando em um cômodo adjacente) é substancial. Isso significa que, embora ofereça alta capacidade em proximidade, a cobertura do 5 GHz é mais restrita e sensível a barreiras físicas em comparação com a banda de 2.4 GHz.
+    *   *Um dado que complementaria esta análise seria o nível de ruído (noise floor) para inferir o SNR (Signal-to-Noise Ratio), que é crucial para determinar a qualidade real do link da camada PHY e o MCS possível.*
+
+---
+
+### 4. RECOMENDAÇÕES PRÁTICAS
+
+Com base na análise do RSSI na banda de 5 GHz neste cenário, sugerem-se as seguintes recomendações práticas:
+
+1.  **Otimização do Posicionamento do Ponto de Acesso (AP/Roteador):** Devido à alta atenuação da banda de 5 GHz por obstáculos, o roteador deve ser posicionado de forma centralizada e, idealmente, em locais que minimizem o número de paredes e portas entre ele e as áreas de maior uso. Para cobrir múltiplos cômodos ou andares, especialmente aqueles "atrás de um cômodo", a adição de pontos de acesso extras (como em uma rede Mesh ou APs com fio para backhaul) é fortemente recomendada para garantir cobertura e desempenho adequados.
+
+2.  **Realização de Site Survey Detalhado:** Para ambientes maiores ou com layouts complexos, é crucial realizar um site survey abrangente. Este survey deve mapear não apenas o RSSI em diversos pontos, mas, idealmente, também medir o throughput (vazão) e o SNR (Signal-to-Noise Ratio), a fim de identificar zonas de sombra, pontos de degradação de performance e otimizar a localização de APs para garantir a cobertura e capacidade de forma eficiente.
+
+3.  **Priorização do 5 GHz em Áreas de Proximidade e Linha de Visão, e Planejamento para Zonas de Cobertura:** Recomenda-se configurar a rede para incentivar que dispositivos na proximidade e com linha de visão do AP utilizem a banda de 5 GHz (para aproveitar sua maior capacidade). Para áreas mais distantes ou com múltiplos obstáculos, onde o 5 GHz se mostra ineficaz (como evidenciado pelos -75 dBm), deve-se considerar a utilização da banda de 2.4 GHz (que tem melhor penetração de parede) ou, preferencialmente, estender a cobertura do 5 GHz com APs adicionais. A seleção da banda deve ser estratégica, aproveitando os pontos fortes de cada uma.
+
+---
+
+### 5. CONCLUSÃO
+
+A análise dos dados de RSSI fornecidos demonstra a natureza da propagação de sinais Wi-Fi na banda de 5 GHz. Observou-se uma excelente qualidade de sinal em proximidade e em um ambiente estável, mas uma degradação significativa e rápida da intensidade do sinal devido à distância e, primordialmente, à penetração de obstáculos como uma porta de madeira e paredes. A estabilidade do sinal em cada ponto fixo sugere uma ausência de fading rápido e significativo por multipercurso, com a perda de percurso fixa sendo o fenômeno dominante.
+
+Essas observações reforçam a importância de um planejamento cuidadoso na implantação de redes Wi-Fi 5 GHz, especialmente em ambientes com barreiras físicas, a fim de garantir uma experiência de usuário consistente e de alta performance.

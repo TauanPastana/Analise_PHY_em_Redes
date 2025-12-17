@@ -1,5 +1,7 @@
 {
     "cenario1.txt": "parado perto do roteador, sem movimento",
     "cenario2.txt": "O receptor se afasta do roteador, passando por uma porta de madeira, saindo pelo corredor e ficando no último cômodo, com o roteador distante, ficando com um cômodo entre o receptor e o roteador",
-    "cenario3.txt": "Alta variação em 2.4 GHz com micro-ondas ligado"
+    "cenario3.txt": "O receptor se aproxima do roteador, por cômodos, um corredor até chegar no cômodo onde o roteador está, ficando a 2m de distância ",
+    "cenario4.txt": "O receptor está parado, longe do roteador, com um cômodo entre os dois, paredes e objetos estão no caminho, receptor está usando a banda 2,4GHz"
+
 }

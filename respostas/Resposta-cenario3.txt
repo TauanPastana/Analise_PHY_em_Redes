@@ -1,0 +1,68 @@
+## RELATÓRIO TÉCNICO: Análise de RSSI em Rede Wi-Fi 5 GHz Durante Aproximação do Roteador
+
+**Data:** 23 de Maio de 2024
+**Autor:** Engenheiro Especialista em Redes Sem Fio e Camada Física (PHY)
+
+### 1. Introdução
+
+Este relatório técnico apresenta uma análise do Received Signal Strength Indicator (RSSI) coletado em uma rede Wi-Fi operando na banda de 5 GHz. O objetivo é interpretar o comportamento do sinal em um cenário real de aproximação progressiva do roteador, identificar os fenômenos físicos subjacentes e relacioná-los com conceitos da camada física (PHY) do modelo OSI, fornecendo recomendações práticas.
+
+**Cenário da Coleta de Dados:**
+O receptor iniciou a medição em um local distante do roteador (provavelmente em outro cômodo ou área remota), e progressivamente se aproximou do dispositivo, atravessando cômodos e um corredor, até finalmente chegar ao mesmo cômodo onde o roteador está localizado, estabilizando-se a uma distância de aproximadamente 2 metros do mesmo.
+
+**Dados Coletados:**
+Os dados foram coletados para o SSID "ANA VARIEDADE-5G" e registrados no formato `timestamp, ssid, signal_percent, rssi_dbm`.
+
+| timestamp | ssid              | signal_percent | rssi_dbm |
+| :-------- | :---------------- | :------------- | :------- |
+| 19:37:07  | ANA VARIEDADE-5G | 57             | -71      |
+| 19:37:12  | ANA VARIEDADE-5G | 53             | -73      |
+| 19:37:17  | ANA VARIEDADE-5G | 60             | -70      |
+| 19:37:22  | ANA VARIEDADE-5G | 70             | -65      |
+| 19:37:27  | ANA VARIEDADE-5G | 78             | -61      |
+| 19:37:32  | ANA VARIEDADE-5G | 80             | -60      |
+| 19:37:37  | ANA VARIEDADE-5G | 80             | -60      |
+| 19:37:42  | ANA VARIEDADE-5G | 83             | -58      |
+| 19:37:47  | ANA VARIEDADE-5G | 83             | -58      |
+| 19:37:53  | ANA VARIEDADE-5G | 83             | -58      |
+| 19:37:58  | ANA VARIEDADE-5G | 83             | -58      |
+| 19:38:03  | ANA VARIEDADE-5G | 83             | -58      |
+
+### 2. Análise Técnica
+
+#### 2.1. Fenômeno Físico Observado
+
+O principal fenômeno físico observado é o **aumento gradual do Received Signal Strength Indicator (RSSI)**, que se traduz em um valor menos negativo em dBm, à medida que o receptor se aproxima do ponto de acesso (roteador). As leituras iniciais (-71 dBm, -73 dBm) são significativamente mais baixas do que as leituras finais (-58 dBm).
+
+Este comportamento é uma manifestação direta da **atenuação de percurso (path loss)**, que descreve a perda de potência do sinal eletromagnético com o aumento da distância percorrida e a presença de obstáculos. No início da coleta, o receptor estava mais distante e **provavelmente** sujeito a maior atenuação devido a múltiplas barreiras físicas (paredes, móveis) entre os cômodos. À medida que o receptor se move e se aproxima do roteador, a distância diminui e o número ou tipo de obstáculos entre eles também pode diminuir, resultando em menor perda de sinal e, consequentemente, um RSSI mais forte (menos negativo).
+
+#### 2.2. Por que o Sinal é Tão Estável? (Relacionamento com a Camada Física - PHY)
+
+A notável **estabilidade do RSSI** observada nas últimas leituras (de 19:37:42 a 19:38:03, onde o RSSI permanece constante em -58 dBm) é um ponto chave para a análise da camada PHY.
+
+*   **Path Loss Fixo e Proximidade:** A estabilidade em -58 dBm é **compatível com** um cenário onde o receptor está em uma posição fixa e muito próxima ao roteador (2m de distância no mesmo cômodo). Nesta condição, a atenuação de percurso é minimizada e **provavelmente** constante, pois não há mudanças significativas na distância ou nos obstáculos entre o transmissor e o receptor. O sinal de -58 dBm é considerado um nível de sinal excelente.
+
+*   **Ausência de Multipercurso Significativo:** A ausência de flutuações rápidas e grandes no RSSI **sugere fortemente** que o ambiente de RF no ponto final da medição não apresenta efeitos de **multipercurso (multipath fading)** destrutivo significativos. Em um ambiente com multipercurso considerável, reflexões de sinais poderiam causar cancelamento e reforço, resultando em variações mais notáveis do RSSI (desvanecimento rápido). Neste caso, o sinal de linha de visada direta (Line-of-Sight - LoS) **provavelmente** domina e é forte o suficiente para mitigar os efeitos de outras trajetórias refletidas. Para confirmar a ausência ou o impacto do multipercurso, seria necessária uma análise mais detalhada da distribuição estatística do RSSI ao longo do tempo ou medições de canal específicas (e.g., channel impulse response), que não estão disponíveis nos dados fornecidos.
+
+*   **Ambiente de RF Estável:** A estabilidade também **pode indicar** que o ambiente de rádio na localização final do receptor é relativamente estático, com mínima movimentação de pessoas ou objetos que pudessem causar bloqueio intermitente ou mudanças nas reflexões. Além disso, **sugere** a ausência de fontes de interferência externas significativas que pudessem causar flutuações rápidas no sinal recebido. Para uma confirmação do nível de ruído e da presença de interferências, seria fundamental medir o *noise floor* e realizar uma análise de espectro.
+
+#### 2.3. Em 5 GHz, o que isso indica sobre alcance e qualidade em curta distância?
+
+*   **Alcance:** O padrão de declínio do RSSI observado nas primeiras leituras (atingindo até -73 dBm) enquanto o receptor atravessava cômodos e um corredor, em contraste com a melhora acentuada e a estabilidade ao se aproximar do roteador, **reforça a característica de menor alcance e maior suscetibilidade a obstáculos da banda de 5 GHz** em comparação com 2.4 GHz. Sinais de 5 GHz, devido ao seu comprimento de onda menor, sofrem maior atenuação por paredes e outros materiais, resultando em um declínio mais rápido do RSSI com a distância e barreiras.
+
+*   **Qualidade em Curta Distância:** Atingir e manter um RSSI de -58 dBm a 2m de distância no mesmo cômodo é um excelente indicador de **alta qualidade de sinal potencial**.
+    *   Um RSSI tão elevado **sugere fortemente** um **Signal-to-Noise Ratio (SNR) robusto**, assumindo um nível de ruído ambiental típico. Um SNR elevado **é compatível com a utilização de Modulações e Esquemas de Codificação (MCS)** de ordem superior (e.g., 256-QAM, 1024-QAM, dependendo da versão do Wi-Fi), que são essenciais para alcançar **altas taxas de throughput (vazão)**.
+    *   A estabilidade do sinal em -58 dBm **indica um link confiável e robusto**, onde **provavelmente** a taxa de erro de bit (BER) e a taxa de erro de pacote (PER) seriam muito baixas. Isso contribui para uma experiência de usuário de alta performance e baixa latência percebida, com menor necessidade de retransmissões. Para quantificar BER/PER e throughput, seriam necessárias medições de camada superior.
+
+### 3. Conclusões e Recomendações Práticas
+
+**Conclusões:**
+Os dados analisados demonstram claramente o efeito da atenuação de percurso na banda de 5 GHz, com uma degradação perceptível do sinal ao atravessar barreiras físicas e um aumento significativo de sua intensidade e estabilidade em proximidade e linha de visada. A estabilidade do RSSI em -58 dBm na condição de proximidade **sugere** um ambiente de RF relativamente limpo e com efeitos de multipercurso bem gerenciados ou mitigados pelo sinal LoS dominante, indicando um potencial para excelente desempenho de rede.
+
+**Recomendações Práticas Baseadas na Análise:**
+
+1.  **Otimização do Posicionamento de Roteadores/Access Points (APs):** Dada a sensibilidade da banda de 5 GHz a obstáculos e distância, é fundamental posicionar roteadores ou APs em locais o mais centralizados possível nas áreas de maior demanda, minimizando o número e a espessura de barreiras físicas (paredes, móveis grandes, eletrodomésticos) entre o AP e os dispositivos clientes. O forte declínio inicial do sinal e a drástica melhora ao se aproximar reforçam a importância de um posicionamento estratégico para maximizar a cobertura eficaz de 5 GHz.
+
+2.  **Implementação de Soluções de Extensão de Cobertura (Mesh Wi-Fi / APs Adicionais):** Para cobrir eficientemente áreas maiores, com muitas obstruções ou em múltiplos cômodos, onde o RSSI de 5 GHz naturalmente cairia para níveis de baixo desempenho (como observado no início da coleta), a implantação de sistemas Wi-Fi Mesh ou a adição de Access Points cabeados (APs) em pontos estratégicos é altamente recomendada. Isso assegurará que dispositivos em locais mais distantes também possam se conectar à banda de 5 GHz com RSSI e SNR adequados para manter alta performance.
+
+3.  **Realização de Site Surveys Profissionais:** Para ambientes mais complexos, ou quando a performance de 5 GHz é crítica, a realização de um **site survey** profissional (incluindo análise de espectro) é uma prática essencial. Esta prática não apenas identificaria os níveis de RSSI em diferentes pontos, mas também mediria o *noise floor* e mapearia a presença de interferências de outros equipamentos. Tais dados seriam cruciais para otimizar o posicionamento dos APs, a seleção dos canais (especialmente em 5 GHz que possui mais canais) e a configuração geral da rede, garantindo a melhor qualidade de sinal e throughput em toda a área desejada. Sem um site survey completo, inferências sobre ruído e multipercurso, como as feitas nesta análise, permanecem como suposições plausíveis, mas não confirmadas.
