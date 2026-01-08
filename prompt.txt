@@ -24,3 +24,34 @@ Relacione com conceitos da camada física (ex: path loss fixo, ausência de mult
 Em 5 GHz, o que isso indica sobre alcance e qualidade em curta distância?
 
 Sugira 3 recomendações práticas baseadas nisso.
+
+Melhor fazer uma requisição por cenário, mas guardar tudo em um único arquivo final padronizado (ou um PDF final), porque o enunciado exige experimento documentado e relação com a camada física, além de “explicações da IA”, e isso fica mais fácil de conferir quando está tudo consolidado.
+​
+
+Por que 1 requisição por cenário
+Cada cenário tem dados/condições diferentes; uma consulta separada reduz a chance da LLM “misturar” contexto e faz a análise ficar mais rastreável (“Cenário A → dados A → conclusão A”).
+​
+
+Facilita cumprir “experimentos documentados”: você consegue anexar, para cada cenário, exatamente como coletou, quais dados foram usados, e o que mudou no ambiente.
+​
+
+Por que a estrutura muda e como evitar
+A estrutura muda porque o modelo “decide” um formato diferente a cada resposta, mesmo com prompt parecido. Para resolver, coloque no prompt um template rígido (títulos fixos) e diga que ele deve seguir exatamente a ordem.
+
+Exemplo de comando extra (cole no seu prompt):
+
+“Use exatamente estas seções, nesta ordem, com estes títulos:
+1 Cenário e dados
+2 O que os dados mostram
+3 Interpretação PHY (somente evidências)
+4 Inferências (marcar como inferência)
+5 Limitações (o que faltou medir)
+6 Recomendações (3 itens)
+Não criar seções extras.”
+
+FORMATO DE SAÍDA (OBRIGATÓRIO):
+Escreva em TEXTO PURO para .txt.
+NÃO use Markdown.
+NÃO use: #, *, **, _, |, tabelas, blocos de código.
+Use títulos como: "SEÇÃO 1 - IDENTIFICAÇÃO" (em caixa alta).
+Use listas com " - " e sem negrito.

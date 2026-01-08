@@ -12,10 +12,10 @@ API_KEY = os.getenv('API_KEY')
 BASE_DIR = Path(__file__).parent
 BASE_COLETAS =   'coletas/'
 BASE_RESPOSTAS = 'respostas/'
-MODEL = "gemini-2.5-flash"  
+MODEL = "gemini-3-flash-preview"  
 
 
-file = Path('arquivo.json')
+file = Path('cenarios.json')
 with file.open(encoding='utf-8') as f:
     data = json.load(f)
 
